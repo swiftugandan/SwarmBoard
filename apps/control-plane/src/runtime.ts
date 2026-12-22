@@ -52,7 +52,12 @@ export class PlatformRuntime {
     this.ephemeralTempDir = persistent
       ? null
       : fs.mkdtempSync(path.join(os.tmpdir(), 'swarm-runtime-'));
-    const dataDir = persistent ? path.join(workspaceRoot, '.data') : this.ephemeralTempDir!;
+    const configuredDataDir = process.env.SWARM_DATA_DIR?.trim();
+    const dataDir = persistent
+      ? configuredDataDir
+        ? path.resolve(workspaceRoot, configuredDataDir)
+        : path.join(workspaceRoot, '.data')
+      : this.ephemeralTempDir!;
 
     this.s3 = new S3ConditionalStore(persistent ? { persistDir: path.join(dataDir, 's3') } : undefined);
     this.gitProxy = new HostGitSmartHttpProxy({
@@ -128,6 +133,7 @@ export class PlatformRuntime {
     for (const vm of this.tier1.listActive()) {
       this.tier1.release(vm.id);
     }
+    this.db.close();
     if (this.ephemeralTempDir) {
       try {
         fs.rmSync(this.ephemeralTempDir, { recursive: true, force: true });

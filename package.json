@@ -2,6 +2,7 @@
   "name": "swarm-platform-monorepo",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -12,12 +13,14 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-server.mjs",
+    "build:client": "vite build",
+    "build:server": "node scripts/build-server.mjs",
     "preview": "vite preview",
     "test": "tsx evals/runner/src/run-verification.ts",
     "verify": "tsx evals/runner/src/run-verification.ts",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

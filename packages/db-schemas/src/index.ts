@@ -396,4 +396,12 @@ export class ControlPlaneDatabase
   deleteProfile(profileId: string): void {
     this.db.prepare('DELETE FROM actor_profiles WHERE profile_id = ?').run(profileId);
   }
+
+  close(): void {
+    try {
+      this.db.close();
+    } catch {
+      // ignore if already closed
+    }
+  }
 }

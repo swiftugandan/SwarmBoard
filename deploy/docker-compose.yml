@@ -4,16 +4,23 @@ services:
       context: ..
       dockerfile: apps/control-plane/Dockerfile
     ports:
-      - "3000:3000"
+      - "${PORT:-3000}:3000"
     stop_grace_period: 15s
     environment:
       NODE_ENV: "production"
       PORT: "3000"
-      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      SWARM_DATA_DIR: "/app/.data"
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
       SWARM_MODEL: "${SWARM_MODEL:-gemini-3-flash-preview}"
       SWARM_API_TOKEN: "${SWARM_API_TOKEN:-}"
     volumes:
       - swarm_data:/app/.data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     restart: unless-stopped
 
 volumes:
