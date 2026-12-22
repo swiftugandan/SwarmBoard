@@ -1,0 +1,9 @@
+{
+  "name": "@swarm/evals-runner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "verify": "tsx src/run-verification.ts"
+  }
+}

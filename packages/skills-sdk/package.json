@@ -1,0 +1,7 @@
+{
+  "name": "@swarm/skills-sdk",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "exports": "./src/index.ts"
+}

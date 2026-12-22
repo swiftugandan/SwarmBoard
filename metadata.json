@@ -1,0 +1,6 @@
+{
+  "name": "workerd Agentic Architecture",
+  "description": "Interactive SVG architecture and data-flow diagrams for a workerd-native agentic engineering platform with hybrid unkernel and Firecracker sandboxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

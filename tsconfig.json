@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "strict": true,
+    "noImplicitOverride": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "module": "ESNext",
+    "types": ["vite/client", "node"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "allowJs": true,
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./*"],
+      "@swarm/control-plane": ["./apps/control-plane/src/index.ts"],
+      "@swarm/types": ["./packages/types/src/index.ts"],
+      "@swarm/ports": ["./packages/ports/src/index.ts"],
+      "@swarm/governance": ["./packages/governance/src/index.ts"],
+      "@swarm/db-schemas": ["./packages/db-schemas/src/index.ts"],
+      "@swarm/skills-sdk": ["./packages/skills-sdk/src/index.ts"],
+      "@swarm/observability": ["./packages/observability/src/index.ts"],
+      "@swarm/fx-runtime": ["./packages/fx-runtime/src/index.ts"],
+      "@swarm/s3-store": ["./services/s3-store/src/index.ts"],
+      "@swarm/git-http-proxy": ["./services/git-http-proxy/src/index.ts"],
+      "@swarm/tier1-unkernel": ["./services/tier1-unkernel/src/index.ts"]
+    },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "exclude": ["dist", ".data"]
+}

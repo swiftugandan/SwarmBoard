@@ -1,0 +1,8 @@
+{
+  "name": "@swarm/fx-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts"
+}

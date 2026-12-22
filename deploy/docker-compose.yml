@@ -1,0 +1,20 @@
+services:
+  swarmboard:
+    build:
+      context: ..
+      dockerfile: apps/control-plane/Dockerfile
+    ports:
+      - "3000:3000"
+    stop_grace_period: 15s
+    environment:
+      NODE_ENV: "production"
+      PORT: "3000"
+      GEMINI_API_KEY: "${GEMINI_API_KEY}"
+      SWARM_MODEL: "${SWARM_MODEL:-gemini-3-flash-preview}"
+      SWARM_API_TOKEN: "${SWARM_API_TOKEN:-}"
+    volumes:
+      - swarm_data:/app/.data
+    restart: unless-stopped
+
+volumes:
+  swarm_data:
